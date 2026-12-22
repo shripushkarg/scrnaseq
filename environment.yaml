@@ -1,0 +1,13 @@
+name: scrnaseq
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.11
+  - scanpy>=1.10
+  - scikit-image      # doublet detection
+  - python-igraph
+  - leidenalg
+  - harmonypy         # batch correction across samples
+  - celltypist        # optional cell type labels
+  - jupyterlab

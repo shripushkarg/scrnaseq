@@ -1,0 +1,23 @@
+name: test
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "scanpy>=1.10" scikit-image igraph leidenalg harmonypy
+      - run: python analyze.py data/sample2 -o results --max-mito 50
+      - name: Kidney markers are found
+        run: |
+          python - <<'EOF'
+          import pandas as pd
+          names = set(pd.read_csv("results/markers.csv")["names"])
+          assert {"Umod", "Aqp2", "Slc12a3"} <= names
+          EOF
